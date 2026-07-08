@@ -1,6 +1,6 @@
 # Inventory Management System
 
-Full-stack inventory management project with an Express + TypeScript + Prisma backend, a React + Vite + TailwindCSS frontend, and PostgreSQL.
+Full-stack inventory management project with an Express + TypeScript + Prisma backend, a React + Vite + TailwindCSS frontend, and SQLite.
 
 ## Structure
 
@@ -8,22 +8,8 @@ Full-stack inventory management project with an Express + TypeScript + Prisma ba
 inventory-management-system/
   backend/           Express, TypeScript, Prisma
   frontend/          React, Vite, TailwindCSS
-  docker-compose.yml Postgres + backend + frontend
+  backend/prisma/    SQLite database and migrations
 ```
-
-## Run with Docker
-
-```bash
-docker compose up --build
-```
-
-Services:
-
-- Frontend: http://localhost:5173
-- Backend health: http://localhost:5000/health
-- Database: localhost:5432
-
-The backend container runs `prisma db push` on startup so the PostgreSQL schema is created from `backend/prisma/schema.prisma`.
 
 ## Local Backend
 
@@ -31,7 +17,7 @@ The backend container runs `prisma db push` on startup so the PostgreSQL schema 
 cd backend
 npm install
 cp .env.example .env
-npm run prisma:push
+npx prisma migrate dev --name init
 npm run dev
 ```
 
@@ -43,3 +29,9 @@ npm install
 cp .env.example .env
 npm run dev
 ```
+
+## Useful URLs
+
+- Frontend: http://localhost:5173
+- Backend health: http://localhost:5000/health
+- Prisma Studio: `cd backend && npx prisma studio`
